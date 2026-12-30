@@ -2,3 +2,8 @@ node_modules/
 dist/
 .npm-cache/
 *.log
+.vercel
+.env
+.env.*
+
+.vercel
