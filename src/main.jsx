@@ -159,16 +159,7 @@ function Breakdown({ data, focus }) {
     </article>
   );
 }
-function overviewTitle(service) {
-  if (!service) return "All Services Overview";
-  const name = service
-    .split("-")
-    .map((word) =>
-      word === "api" ? "API" : word[0].toUpperCase() + word.slice(1),
-    )
-    .join(" ");
-  return name + " Service Overview";
-}
+import { serviceSelection } from "./serviceSelection.js";
 
 function App() {
   const [meta, M] = useState(),
@@ -200,7 +191,9 @@ function App() {
       Object.entries(filters).filter(([, v]) => v),
     );
     get("usage?" + params, controller.signal)
-      .then(R)
+      .then((result) => {
+        if (!controller.signal.aborted) R(result);
+      })
       .catch(() => {
         if (!controller.signal.aborted) E(true);
       });
@@ -214,6 +207,7 @@ function App() {
       </div>
     );
   if (!meta || !data) return <div className="quiet">Loading dashboard…</div>;
+  const selection = serviceSelection(data.breakdown, meta.services.length);
   return (
     <div id="overview">
       <header>
@@ -249,7 +243,7 @@ function App() {
       </header>
       <main className="wrap">
         <div className="heading row">
-          <h1>{overviewTitle(filters.service)}</h1>
+          <h1>{selection.title}</h1>
           <div className="filters">
             {Object.values(filters).some(Boolean) && (
               <button
@@ -267,17 +261,22 @@ function App() {
                 placeholder="Search services..."
                 aria-label="Search services"
                 value={filters.q || ""}
-                onChange={(e) => set({ q: e.target.value })}
+                onChange={(e) => set({ q: e.target.value, service: "" })}
               />
             </label>
             <label className="control">
               <Boxes />
               <select
                 aria-label="Service"
-                value={filters.service || ""}
-                onChange={(e) => set({ service: e.target.value })}
+                value={selection.value}
+                onChange={(e) => set({ service: e.target.value, q: "" })}
               >
                 <option value="">All services</option>
+                {selection.summary && (
+                  <option value={selection.value} disabled>
+                    {selection.summary}
+                  </option>
+                )}
                 {meta.services.map((s) => (
                   <option key={s}>{s}</option>
                 ))}
