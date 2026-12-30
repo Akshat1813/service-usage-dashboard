@@ -1,5 +1,11 @@
 # Pulse — service operations
 
+[Open the live dashboard](https://service-usage-dashboard-gamma.vercel.app)
+
+## Deployment
+
+Vercel deploys pushes to `main`. Vite builds the frontend into `dist`. The function in `api/[route].js` passes requests to the same Express app used locally. The deployment includes `service-usage.json` via `vercel.json`. To deploy a separate copy, import the repository into Vercel with the Vite preset and keep the repository root as the project directory. No environment variables are required.
+
 Start with **search**. Between Oct 17–23 and Oct 24–30, its weighted error rate rose from 0.84% to 2.70% and its average daily p95 rose from 331 ms to 1,059 ms. Select either alert to inspect the daily trend. The data shows when the degradation started, but cannot establish its cause.
 
 ## Run locally

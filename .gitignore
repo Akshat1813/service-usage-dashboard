@@ -5,5 +5,3 @@ dist/
 .vercel
 .env
 .env.*
-
-.vercel
