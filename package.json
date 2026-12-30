@@ -1,0 +1,26 @@
+{
+  "name": "service-pulse",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server/index.js",
+    "build": "vite build",
+    "start": "node server/index.js --production",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "lucide-react": "^0.540.0",
+    "recharts": "^3.1.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0",
+    "tailwindcss": "^4.1.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "vitest": "^3.2.4",
+    "supertest": "^7.1.0",
+    "prettier": "^3.6.2"
+  }
+}
